@@ -30,7 +30,10 @@ cd <extension-folder>
 python -m http.server 8080
 ```
 
-Then open `http://localhost:8080`. Do not open `index.html` directly: browsers block ES modules and the demo `fetch` on `file://`. To publish it, enable GitHub Pages from the repository root (`main` / `/`). Replace the placeholder `github.com/your-username/...` links in `index.html` with the real repository URL.
+Then open `http://localhost:8080`. Do not open `index.html` directly: browsers block ES modules and the demo `fetch` on `file://`.
+
+Live demo: **https://shadow7772.github.io/gst-return-kit/**  
+Repository: **https://github.com/Shadow7772/gst-return-kit**
 
 The demo never contacts the GST portal and uses a synthetic GSTIN. It is not part of the extension ZIP.
 
