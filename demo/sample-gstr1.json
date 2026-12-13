@@ -1,0 +1,515 @@
+{
+  "gstin": "27ABCDE1234F1Z5",
+  "fp": "042025",
+  "filing_typ": "M",
+  "fil_dt": "11-05-2025",
+  "gt": 1000000,
+  "cur_gt": 500000,
+  "hash": "abc123",
+  "b2b": [
+    {
+      "ctin": "27AAAAA0000A1Z5",
+      "cfs": "N",
+      "inv": [
+        {
+          "inum": "INV/1",
+          "idt": "01-04-2025",
+          "val": 118000,
+          "pos": "27",
+          "rchrg": "N",
+          "inv_typ": "R",
+          "cflag": "N",
+          "flag": "U",
+          "updby": "S",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "rt": 18,
+                "txval": 100000,
+                "iamt": 0,
+                "camt": 9000,
+                "samt": 9000,
+                "csamt": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "b2ba": [
+    {
+      "ctin": "27AAAAA0000A1Z5",
+      "inv": [
+        {
+          "inum": "INV/1",
+          "idt": "01-04-2025",
+          "oinum": "INV/0",
+          "oidt": "01-03-2025",
+          "val": 118000,
+          "pos": "27",
+          "rchrg": "N",
+          "inv_typ": "R",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "rt": 18,
+                "txval": 100000,
+                "iamt": 0,
+                "camt": 9000,
+                "samt": 9000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "b2cl": [
+    {
+      "pos": "29",
+      "inv": [
+        {
+          "inum": "B2CL/1",
+          "idt": "02-04-2025",
+          "val": 236000,
+          "pos": "29",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "rt": 18,
+                "txval": 200000,
+                "iamt": 36000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "b2cla": [
+    {
+      "pos": "29",
+      "inv": [
+        {
+          "inum": "B2CL/1",
+          "idt": "02-04-2025",
+          "oinum": "B2CL/0",
+          "oidt": "01-02-2025",
+          "val": 236000,
+          "pos": "29",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "rt": 18,
+                "txval": 200000,
+                "iamt": 36000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "b2cs": [
+    {
+      "sply_ty": "INTRA",
+      "pos": "27",
+      "typ": "OE",
+      "rt": 18,
+      "txval": 10000,
+      "camt": 900,
+      "samt": 900,
+      "flag": "N"
+    }
+  ],
+  "b2csa": [
+    {
+      "sply_ty": "INTRA",
+      "pos": "27",
+      "typ": "OE",
+      "rt": 18,
+      "txval": 10000,
+      "camt": 900,
+      "samt": 900,
+      "omon": "032025"
+    }
+  ],
+  "cdnr": [
+    {
+      "ctin": "27AAAAA0000A1Z5",
+      "nt": [
+        {
+          "nt_num": "CN/1",
+          "nt_dt": "03-04-2025",
+          "val": 11800,
+          "pos": "27",
+          "rchrg": "N",
+          "ntty": "C",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "rt": 18,
+                "txval": 10000,
+                "camt": 900,
+                "samt": 900
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cdnra": [
+    {
+      "ctin": "27AAAAA0000A1Z5",
+      "nt": [
+        {
+          "nt_num": "CN/1",
+          "nt_dt": "03-04-2025",
+          "ont_num": "CN/0",
+          "ont_dt": "01-03-2025",
+          "val": 11800,
+          "pos": "27",
+          "rchrg": "N",
+          "ntty": "C",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "rt": 18,
+                "txval": 10000,
+                "camt": 900,
+                "samt": 900
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cdnur": [
+    {
+      "typ": "B2CS",
+      "nt_num": "CNU/1",
+      "nt_dt": "04-04-2025",
+      "val": 11800,
+      "pos": "27",
+      "ntty": "C",
+      "itms": [
+        {
+          "num": 1,
+          "itm_det": {
+            "rt": 18,
+            "txval": 10000,
+            "camt": 900,
+            "samt": 900
+          }
+        }
+      ]
+    }
+  ],
+  "cdnura": [
+    {
+      "typ": "B2CS",
+      "nt_num": "CNU/1",
+      "nt_dt": "04-04-2025",
+      "ont_num": "CNU/0",
+      "ont_dt": "01-03-2025",
+      "val": 11800,
+      "pos": "27",
+      "ntty": "C",
+      "itms": [
+        {
+          "num": 1,
+          "itm_det": {
+            "rt": 18,
+            "txval": 10000,
+            "camt": 900,
+            "samt": 900
+          }
+        }
+      ]
+    }
+  ],
+  "exp": [
+    {
+      "exp_typ": "WPAY",
+      "inv": [
+        {
+          "inum": "EXP/1",
+          "idt": "05-04-2025",
+          "val": 118000,
+          "sbpcode": "INMAA1",
+          "sbnum": "SB1",
+          "sbdt": "06-04-2025",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "rt": 18,
+                "txval": 100000,
+                "iamt": 18000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "expa": [
+    {
+      "exp_typ": "WPAY",
+      "inv": [
+        {
+          "inum": "EXP/1",
+          "idt": "05-04-2025",
+          "oinum": "EXP/0",
+          "oidt": "01-03-2025",
+          "val": 118000,
+          "sbpcode": "INMAA1",
+          "sbnum": "SB1",
+          "sbdt": "06-04-2025",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "rt": 18,
+                "txval": 100000,
+                "iamt": 18000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "at": [
+    {
+      "pos": "27",
+      "sply_ty": "INTRA",
+      "itms": [
+        {
+          "rt": 18,
+          "ad_amt": 5000,
+          "camt": 450,
+          "samt": 450
+        }
+      ]
+    }
+  ],
+  "ata": [
+    {
+      "pos": "27",
+      "sply_ty": "INTRA",
+      "omon": "032025",
+      "itms": [
+        {
+          "rt": 18,
+          "ad_amt": 5000,
+          "camt": 450,
+          "samt": 450
+        }
+      ]
+    }
+  ],
+  "txp": [
+    {
+      "typ": "TXP",
+      "txval": 20000,
+      "camt": 1800,
+      "samt": 1800
+    }
+  ],
+  "txpd": [
+    {
+      "typ": "TXP",
+      "txval": 20000,
+      "camt": 1800,
+      "samt": 1800,
+      "omon": "032025"
+    }
+  ],
+  "hsn": {
+    "hsn_b2b": [
+      {
+        "num": 1,
+        "hsn_sc": "998362",
+        "desc": "Advertising",
+        "uqc": "NA",
+        "qty": 0,
+        "rt": 18,
+        "txval": 100000,
+        "camt": 9000,
+        "samt": 9000
+      }
+    ],
+    "hsn_b2c": [
+      {
+        "num": 2,
+        "hsn_sc": "998362",
+        "desc": "Advertising",
+        "uqc": "NA",
+        "qty": 0,
+        "rt": 18,
+        "txval": 10000,
+        "camt": 900,
+        "samt": 900
+      }
+    ],
+    "data": [
+      {
+        "num": 3,
+        "hsn_sc": "998362",
+        "desc": "Advertising",
+        "uqc": "NA",
+        "qty": 0,
+        "rt": 18,
+        "txval": 12345
+      }
+    ]
+  },
+  "doc_issue": {
+    "doc_det": [
+      {
+        "doc_num": 1,
+        "docs": [
+          {
+            "from": "INV/1",
+            "to": "INV/1",
+            "totnum": 1,
+            "cancel": 0,
+            "net_issue": 1
+          }
+        ]
+      },
+      {
+        "doc_num": 5,
+        "docs": [
+          {
+            "from": "CN/1",
+            "to": "CN/1",
+            "totnum": 1,
+            "cancel": 0,
+            "net_issue": 1
+          }
+        ]
+      }
+    ]
+  },
+  "nil": {
+    "inv": [
+      {
+        "sply_ty": "INTRAB2B",
+        "nil_amt": 100,
+        "expt_amt": 200,
+        "ngsup_amt": 300
+      }
+    ]
+  },
+  "ecom": [
+    {
+      "ctin": "27AAAAA0000A1Z5",
+      "etin": "27ECOMM0000E1Z5",
+      "inv": [
+        {
+          "inum": "EC/1",
+          "idt": "07-04-2025",
+          "val": 11800,
+          "pos": "27",
+          "rchrg": "N",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "rt": 18,
+                "txval": 10000,
+                "camt": 900,
+                "samt": 900
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ecoma": [
+    {
+      "ctin": "27AAAAA0000A1Z5",
+      "etin": "27ECOMM0000E1Z5",
+      "inv": [
+        {
+          "inum": "EC/1",
+          "idt": "07-04-2025",
+          "oinum": "EC/0",
+          "oidt": "01-03-2025",
+          "val": 11800,
+          "pos": "27",
+          "rchrg": "N",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "rt": 18,
+                "txval": 10000,
+                "camt": 900,
+                "samt": 900
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "impg": [
+    {
+      "stin": "27AAAAA0000A1Z5",
+      "inv": [
+        {
+          "inum": "IMP/1",
+          "idt": "08-04-2025",
+          "val": 11800,
+          "port_code": "INMAA1",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "rt": 18,
+                "txval": 10000,
+                "iamt": 1800
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "impgsez": [
+    {
+      "stin": "27AAAAA0000A1Z5",
+      "inv": [
+        {
+          "inum": "IMP/2",
+          "idt": "09-04-2025",
+          "val": 11800,
+          "port_code": "INMAA1",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "rt": 18,
+                "txval": 10000,
+                "iamt": 1800
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

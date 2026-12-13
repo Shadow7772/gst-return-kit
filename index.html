@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GST Return Kit — Portal data in. Workbooks out.</title>
+  <meta name="description" content="A local-only Chrome extension that turns GSTR-1, GSTR-2B and GSTR-3B portal JSON into review-ready Excel workbooks. No backend. No telemetry. No credential storage.">
+  <meta name="theme-color" content="#07131c">
+  <link rel="icon" type="image/png" href="icons/icon-32.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GST Return Kit — Portal data in. Workbooks out.">
+  <meta property="og:description" content="Turn GST portal return data into Excel workbooks you can actually review. Local-only, open source, no backend.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GST Return Kit — Portal data in. Workbooks out.">
+  <meta name="twitter:description" content="Local-only GSTR-1, GSTR-2B and GSTR-3B to Excel. No backend, no telemetry.">
+  <meta name="twitter:image" content="assets/og-image.png">
+  <script>
+    window.addEventListener('load', function () {
+      window.setTimeout(function () {
+        if (document.body.classList.contains('is-ready')) return;
+        document.body.classList.add('is-ready');
+        document.querySelectorAll('[data-reveal]').forEach(function (element) {
+          element.classList.add('is-visible');
+        });
+      }, 3000);
+    });
+  </script>
+  <script type="module" src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="boot-warning" id="boot-warning" hidden>
+    <div>
+      <strong>The interactive demo needs a local server.</strong>
+      <span>Opening <code>index.html</code> directly blocks ES modules and the live demo. Run <code>start-demo.bat</code> or <code>python -m http.server 8080</code>, then open <a href="http://localhost:8080">http://localhost:8080</a>.</span>
+    </div>
+    <button type="button" aria-label="Dismiss warning" onclick="this.parentElement.hidden=true">×</button>
+  </div>
+  <script>
+    (function () {
+      var warning = document.getElementById('boot-warning');
+      function showWarning() {
+        if (warning) warning.hidden = false;
+      }
+      if (location.protocol === 'file:' && !window.__GST_SINGLE_FILE__) {
+        showWarning();
+        document.body.classList.add('is-ready');
+        document.querySelectorAll('[data-reveal]').forEach(function (element) {
+          element.classList.add('is-visible');
+        });
+      }
+      window.addEventListener('error', function (event) {
+        var target = event && event.target;
+        if (!target || (target.tagName !== 'SCRIPT' && target.tagName !== 'LINK')) return;
+        if (target.tagName === 'LINK' && target.rel !== 'stylesheet') return;
+        var span = warning && warning.querySelector('span');
+        if (span) {
+          span.textContent = 'Could not load ' + (target.src || target.href) +
+            (window.__GST_SINGLE_FILE__
+              ? '. Check the browser console for the failing script.'
+              : '. Serve the folder over HTTP with start-demo.bat or python -m http.server 8080.');
+        }
+        showWarning();
+      }, true);
+      window.setTimeout(function () {
+        if (document.body.classList.contains('is-ready')) return;
+        document.body.classList.add('is-ready');
+        document.querySelectorAll('[data-reveal]').forEach(function (element) {
+          element.classList.add('is-visible');
+        });
+        showWarning();
+      }, 3200);
+    })();
+  </script>
+
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__grid">
+      <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span>
+      <span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span>
+      <span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span>
+    </div>
+    <p class="preloader__label">GST RETURN KIT</p>
+  </div>
+  <noscript><style>
+    .preloader{display:none!important}
+    body{overflow:auto!important}
+    [data-reveal],[data-hero]{opacity:1!important;transform:none!important;filter:none!important}
+    .hero__title .line>span{transform:none!important}
+    .feature-tabs__pill{display:none!important}
+    .feature-tab.is-active{background:var(--ink)!important}
+    .arch-node{opacity:1!important;transform:none!important}
+    .arch-flow{opacity:1!important}
+    .check-card li{opacity:1!important;transform:none!important}
+  </style></noscript>
+
+  <div class="scroll-line" aria-hidden="true"></div>
+
+  <header class="site-head" data-head>
+    <a class="brand" href="#top" aria-label="GST Return Kit home">
+      <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="1" y="1" width="7" height="7" rx="1.5"></rect>
+        <rect x="10.5" y="1" width="7" height="7" rx="1.5"></rect>
+        <rect x="20" y="1" width="7" height="7" rx="1.5"></rect>
+        <rect x="1" y="10.5" width="7" height="7" rx="1.5"></rect>
+        <rect x="10.5" y="10.5" width="7" height="7" rx="1.5" class="is-live"></rect>
+        <rect x="20" y="10.5" width="7" height="7" rx="1.5"></rect>
+        <rect x="1" y="20" width="7" height="7" rx="1.5"></rect>
+        <rect x="10.5" y="20" width="7" height="7" rx="1.5"></rect>
+        <rect x="20" y="20" width="7" height="7" rx="1.5"></rect>
+      </svg>
+      <span class="brand__name">GST Return Kit</span>
+      <span class="brand__tag">v0.1</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#demo">Demo</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <a class="btn btn--ghost btn--small site-head__cta" href="https://github.com/your-username/gst-return-kit" target="_blank" rel="noreferrer">
+      GitHub
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"></path></svg>
+    </a>
+    <button class="menu-btn" type="button" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="mobile-menu__top">
+      <span class="mobile-menu__label">GST Return Kit</span>
+      <button class="menu-btn is-close" type="button" data-menu-close aria-label="Close menu"><span></span><span></span></button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Mobile">
+      <a href="#how">How it works <span>01</span></a>
+      <a href="#features">Features <span>02</span></a>
+      <a href="#under-the-hood">Under the hood <span>03</span></a>
+      <a href="#demo">Demo <span>04</span></a>
+      <a href="#privacy">Privacy <span>05</span></a>
+      <a href="#install">Install <span>06</span></a>
+    </nav>
+    <a class="btn btn--solid" href="https://github.com/your-username/gst-return-kit" target="_blank" rel="noreferrer">View on GitHub</a>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid"></div>
+        <div class="hero__glow"></div>
+        <div class="hero__particles">
+          <span style="--x:12%;--y:18%;--d:9s"></span>
+          <span style="--x:78%;--y:14%;--d:11s"></span>
+          <span style="--x:87%;--y:62%;--d:8s"></span>
+          <span style="--x:64%;--y:82%;--d:12s"></span>
+          <span style="--x:22%;--y:72%;--d:10s"></span>
+          <span style="--x:44%;--y:8%;--d:13s"></span>
+        </div>
+        <div class="hero__spot"></div>
+      </div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow" data-hero style="--d:0">GSTR-1 · GSTR-2B · GSTR-3B</p>
+          <h1 class="hero__title">
+            <span class="line"><span style="--d:1">Portal data in.</span></span>
+            <span class="line"><span style="--d:2"><em>Workbooks out.</em></span></span>
+          </h1>
+          <p class="hero__lede" data-hero style="--d:3">A local-only Chrome extension that turns GST return JSON into Excel you can actually review — with reconciliation, not just export.</p>
+          <div class="hero__actions" data-hero style="--d:4">
+            <a class="btn btn--solid" href="#demo">Explore the demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
+            <a class="btn btn--ghost" href="#how">See how it works</a>
+          </div>
+          <ul class="hero__meta" data-hero style="--d:5">
+            <li><span class="dot"></span> No backend</li>
+            <li><span class="dot"></span> No telemetry</li>
+            <li><span class="dot"></span> No credential storage</li>
+          </ul>
+          <div class="hero-status" data-hero style="--d:6" aria-hidden="true">
+            <span class="hero-status__dot"></span>
+            <span class="hero-status__text" data-hero-status>Reading portal JSON…</span>
+          </div>
+        </div>
+        <div class="hero__visual" data-hero style="--d:3" aria-hidden="true">
+          <div class="sheet-scene" data-parallax>
+            <div class="sheet-chip sheet-chip--json">GSTR-3B.json</div>
+            <div class="sheet-chip sheet-chip--xlsx">GSTR-3B.xlsx</div>
+            <div class="sheet-shadow"></div>
+            <div class="sheet-stack"></div>
+            <div class="sheet-card" data-tilt>
+              <div class="sheet-card__bar">
+                <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
+                <b>Summary</b>
+                <i>DEMO</i>
+              </div>
+              <div class="sheet-card__tabs">
+                <span class="is-active">Summary</span><span>3.1</span><span>ITC</span><span>Tax Paid</span>
+              </div>
+              <div class="sheet-card__table">
+                <div class="sheet-row sheet-row--head"><span>Month</span><span>Taxable</span><span>CGST</span><span>SGST</span><span>ITC</span></div>
+                <div class="sheet-row" style="--i:0"><span>Apr</span><span>12,50,000</span><span>1,12,500</span><span>1,12,500</span><span>81,000</span></div>
+                <div class="sheet-row" style="--i:1"><span>May</span><span>9,80,000</span><span>88,200</span><span>88,200</span><span>40,000</span></div>
+                <div class="sheet-row" style="--i:2"><span>Jun</span><span>16,40,000</span><span>1,47,600</span><span>1,47,600</span><span>1,24,000</span></div>
+                <div class="sheet-row sheet-row--total"><span>Total</span><span>38,70,000</span><span>3,48,300</span><span>3,48,300</span><span>2,45,000</span></div>
+              </div>
+              <div class="sheet-card__foot"><span>Total paid</span><strong data-count="722850" data-prefix="₹">₹ 7,22,850</strong></div>
+              <div class="scan-line" aria-hidden="true"></div>
+            </div>
+            <div class="hero-badge"><span class="dot"></span> LOCAL ONLY · NO TELEMETRY</div>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#why" aria-label="Scroll to the workflow">
+        <span>Scroll to explore</span>
+        <svg viewBox="0 0 16 24" aria-hidden="true"><path d="M8 2v18M3 15l5 5 5-5"></path></svg>
+      </a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Summary</span><i></i><span>3.1 Outward</span><i></i><span>3.2 Inter-State</span><i></i><span>ITC</span><i></i><span>Tax Paid</span><i></i><span>Closing Balances</span><i></i><span>Liability Breakup</span><i></i><span>Reconciliation</span><i></i><span>Data Quality</span><i></i><span>Source Files</span><i></i>
+        <span>Summary</span><i></i><span>3.1 Outward</span><i></i><span>3.2 Inter-State</span><i></i><span>ITC</span><i></i><span>Tax Paid</span><i></i><span>Closing Balances</span><i></i><span>Liability Breakup</span><i></i><span>Reconciliation</span><i></i><span>Data Quality</span><i></i><span>Source Files</span><i></i>
+      </div>
+    </div>
+
+    <section class="metrics" aria-labelledby="metrics-title">
+      <div class="container">
+        <p class="eyebrow metrics__eyebrow" id="metrics-title" data-reveal>At a glance</p>
+        <div class="metrics__grid">
+          <div class="metrics__item" data-reveal style="--reveal-delay:0ms"><strong data-count="3">3</strong><span>return types</span><small>GSTR-1 · 2B · 3B</small></div>
+          <div class="metrics__item" data-reveal style="--reveal-delay:80ms"><strong data-count="24">24</strong><span>month range</span><small>including cross-FY</small></div>
+          <div class="metrics__item" data-reveal style="--reveal-delay:160ms"><strong data-count="50" data-suffix="+">50+</strong><span>automated tests</span><small>synthetic fixtures</small></div>
+          <div class="metrics__item" data-reveal style="--reveal-delay:240ms"><strong data-count="0">0</strong><span>servers</span><small>local-only by design</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper problem" id="why">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>The workflow</p>
+            <h2 data-reveal style="--reveal-delay:80ms">The return is filed.<br><em>The spreadsheet work isn’t.</em></h2>
+          </div>
+          <p class="lede" data-reveal style="--reveal-delay:140ms">Portal JSON is accurate, but it is not reviewable. Rebuilding the same tables by hand creates delays, quiet errors and reconciliation gaps that only surface later.</p>
+        </div>
+        <div class="problem__grid">
+          <article class="problem__item" data-reveal style="--reveal-delay:0ms">
+            <span class="problem__num">01</span>
+            <h3>Raw by default</h3>
+            <p>The portal gives you ZIP files and nested JSON. Useful for machines, painful for a review.</p>
+          </article>
+          <article class="problem__item" data-reveal style="--reveal-delay:100ms">
+            <span class="problem__num">02</span>
+            <h3>Rebuilt by hand</h3>
+            <p>Every return means the same columns, the same formulas, the same copy-paste checks.</p>
+          </article>
+          <article class="problem__item" data-reveal style="--reveal-delay:200ms">
+            <span class="problem__num">03</span>
+            <h3>Checked too late</h3>
+            <p>Differences hide between sections. By the time they surface, the review has already moved on.</p>
+          </article>
+        </div>
+        <div class="compare" data-reveal>
+          <div class="compare__raw">
+            <div class="compare__cap"><span>portal.json</span><span>RAW</span></div>
+            <pre><code>{
+  <span class="tok-key">"sup_details"</span>: {
+    <span class="tok-key">"osup_det"</span>: {
+      <span class="tok-key">"txval"</span>: <span class="tok-num">1250000</span>,
+      <span class="tok-key">"camt"</span>: <span class="tok-num">112500</span>,
+      <span class="tok-key">"samt"</span>: <span class="tok-num">112500</span>
+    }
+  },
+  <span class="tok-key">"itc_elg"</span>: { <span class="tok-comment">…</span> },
+  <span class="tok-key">"taxpayble"</span>: { <span class="tok-comment">…</span> }
+}</code></pre>
+          </div>
+          <div class="compare__arrow" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+          </div>
+          <div class="compare__sheet">
+            <div class="compare__cap"><span>GSTR-3B.xlsx</span><span>REVIEW-READY</span></div>
+            <div class="mini-sheet">
+              <div class="mini-sheet__row mini-sheet__row--head"><span>Table</span><span>Taxable</span><span>CGST</span><span>SGST</span></div>
+              <div class="mini-sheet__row"><span>3.1(a)</span><span>12,50,000</span><span>1,12,500</span><span>1,12,500</span></div>
+              <div class="mini-sheet__row"><span>3.1(b)</span><span>50,000</span><span>—</span><span>—</span></div>
+              <div class="mini-sheet__row"><span>3.1(c)</span><span>20,000</span><span>—</span><span>—</span></div>
+              <div class="mini-sheet__row mini-sheet__row--total"><span>Total</span><span>13,20,000</span><span>1,12,500</span><span>1,12,500</span></div>
+            </div>
+            <div class="mini-sheet__check"><span class="check-dot"></span> 4 checks passed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pipeline" id="how" data-pipeline>
+      <div class="container">
+        <div class="section-head section-head--dark">
+          <div>
+            <p class="eyebrow" data-reveal>How it works</p>
+            <h2 data-reveal style="--reveal-delay:80ms">From session to workbook.<br><em>No server in between.</em></h2>
+          </div>
+          <p class="lede lede--dark" data-reveal style="--reveal-delay:140ms">The extension works inside the GST tab you already have open. It reads the return data, normalises it, writes the workbook locally and keeps only status flags.</p>
+        </div>
+      </div>
+      <div class="pipeline__track">
+        <div class="pipeline__sticky">
+          <div class="container pipeline__inner">
+            <div class="pipeline__left">
+            <div class="pipeline__meta"><span>In your browser</span><span data-pipeline-count>01 / 07</span></div>
+            <div class="pipeline__steps" role="list">
+              <button class="pipeline__step is-active" type="button" data-step="0" aria-current="step">
+                <span class="pipeline__num">01</span><span class="pipeline__label">Your session<small>The GST tab you already have open.</small></span><span class="pipeline__line"></span>
+              </button>
+              <button class="pipeline__step" type="button" data-step="1">
+                <span class="pipeline__num">02</span><span class="pipeline__label">Read the return<small>Portal JSON, fetched in the page context.</small></span><span class="pipeline__line"></span>
+              </button>
+              <button class="pipeline__step" type="button" data-step="2">
+                <span class="pipeline__num">03</span><span class="pipeline__label">Validate<small>Structure checks before any number is trusted.</small></span><span class="pipeline__line"></span>
+              </button>
+              <button class="pipeline__step" type="button" data-step="3">
+                <span class="pipeline__num">04</span><span class="pipeline__label">Normalise<small>One model for every section and period.</small></span><span class="pipeline__line"></span>
+              </button>
+              <button class="pipeline__step" type="button" data-step="4">
+                <span class="pipeline__num">05</span><span class="pipeline__label">Build the workbook<small>Tables, totals, notes and source files.</small></span><span class="pipeline__line"></span>
+              </button>
+              <button class="pipeline__step" type="button" data-step="5">
+                <span class="pipeline__num">06</span><span class="pipeline__label">Reconcile<small>The arithmetic checks itself.</small></span><span class="pipeline__line"></span>
+              </button>
+              <button class="pipeline__step" type="button" data-step="6">
+                <span class="pipeline__num">07</span><span class="pipeline__label">Save locally<small>A file in Downloads. No upload.</small></span><span class="pipeline__line"></span>
+              </button>
+              <div class="pipeline__progress" aria-hidden="true"><span></span></div>
+            </div>
+            </div>
+            <div class="pipeline__stage">
+              <div class="stage-panel is-active" data-panel="0">
+                <p class="stage-panel__label">01 / Your session</p>
+                <div class="mock-window">
+                  <div class="mock-window__bar"><span></span><span></span><span></span><em>return.gst.gov.in</em></div>
+                  <div class="mock-window__body">
+                    <div class="mock-lock" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+                    </div>
+                    <p>Return Dashboard</p>
+                    <small>Session already open in your browser</small>
+                    <div class="mock-pill"><span class="dot"></span> NO CREDENTIALS STORED</div>
+                  </div>
+                </div>
+              </div>
+              <div class="stage-panel" data-panel="1">
+                <p class="stage-panel__label">02 / Read the return</p>
+                <div class="code-window">
+                  <div class="code-window__bar"><span>GSTR-3B.json</span><span>JSON</span></div>
+                  <pre><code><span class="tok-key">"gstin"</span>: <span class="tok-str">"27ABCDE1234F1Z5"</span>,
+<span class="tok-key">"ret_period"</span>: <span class="tok-str">"042025"</span>,
+<span class="tok-key">"sup_details"</span>: {
+  <span class="tok-key">"osup_det"</span>: { <span class="tok-comment">…</span> }
+},
+<span class="tok-key">"itc_elg"</span>: {
+  <span class="tok-key">"itc_avl"</span>: [ <span class="tok-comment">…</span> ],
+  <span class="tok-key">"itc_net"</span>: { <span class="tok-comment">…</span> }
+},
+<span class="tok-key">"taxpayble"</span>: { <span class="tok-comment">…</span> }</code></pre>
+                </div>
+              </div>
+              <div class="stage-panel" data-panel="2">
+                <p class="stage-panel__label">03 / Validate the JSON</p>
+                <div class="check-card">
+                  <div class="check-card__head"><span>Structure checks</span><span class="check-card__badge is-warn">1 note</span></div>
+                  <ul>
+                    <li class="is-ok" style="--i:0"><span></span>GSTIN and return period present</li>
+                    <li class="is-ok" style="--i:1"><span></span>3.1, 3.2 and table 4 found</li>
+                    <li class="is-ok" style="--i:2"><span></span>Tax values are numeric</li>
+                    <li class="is-warn" style="--i:3"><span></span>Optional field missing — not fatal</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="stage-panel" data-panel="3">
+                <p class="stage-panel__label">04 / Normalise</p>
+                <div class="norm-card">
+                  <div class="norm-card__head"><span>3.1(a)</span><span>Taxable</span><span>CGST</span><span>SGST</span></div>
+                  <div class="norm-card__row"><span>Supplies</span><span>12,50,000</span><span>1,12,500</span><span>1,12,500</span></div>
+                  <div class="norm-card__row"><span>ITC</span><span>—</span><span>40,500</span><span>40,500</span></div>
+                  <div class="norm-card__row"><span>Tax paid</span><span>—</span><span>1,12,500</span><span>1,12,500</span></div>
+                  <div class="norm-card__foot"><span class="dot"></span> One model. Every section.</div>
+                </div>
+              </div>
+              <div class="stage-panel" data-panel="4">
+                <p class="stage-panel__label">05 / Build the workbook</p>
+                <div class="build-card">
+                  <div class="build-card__tabs"><span class="is-active">Summary</span><span>3.1</span><span>ITC</span><span>Tax Paid</span></div>
+                  <div class="build-card__grid">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="build-card__foot"><span>14 sheets</span><span>Reconciliation included</span></div>
+                </div>
+              </div>
+              <div class="stage-panel" data-panel="5">
+                <p class="stage-panel__label">06 / Reconcile</p>
+                <div class="check-card">
+                  <div class="check-card__head"><span>Arithmetic checks</span><span class="check-card__badge is-ok">4 / 4 OK</span></div>
+                  <ul>
+                    <li class="is-ok" style="--i:0"><span></span>3.1 output vs ledger tax</li>
+                    <li class="is-ok" style="--i:1"><span></span>4(A) − 4(B) vs 4(C)</li>
+                    <li class="is-ok" style="--i:2"><span></span>Total debit vs settled</li>
+                    <li class="is-ok" style="--i:3"><span></span>TT_VAL vs ledger settled</li>
+                  </ul>
+                  <div class="check-card__foot"><span class="check-dot"></span> Tolerances allow portal rupee rounding.</div>
+                </div>
+              </div>
+              <div class="stage-panel" data-panel="6">
+                <p class="stage-panel__label">07 / Save locally</p>
+                <div class="file-card">
+                  <div class="file-card__icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg>
+                  </div>
+                  <div class="file-card__body">
+                    <strong>GSTR3B_27ABCDE1234F1Z5_042025.xlsx</strong>
+                    <span>Saved to Downloads · 29 KB</span>
+                  </div>
+                  <div class="file-card__ok"><span class="check-dot"></span></div>
+                </div>
+                <p class="stage-panel__note">Only status flags are stored. The workbook itself stays on your machine.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper features" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>What you get</p>
+            <h2 data-reveal style="--reveal-delay:80ms">Three returns.<br><em>One workbook language.</em></h2>
+          </div>
+          <p class="lede" data-reveal style="--reveal-delay:140ms">Each return has its own detail sheets, but the same shape: a summary you can scan, detail you can filter, and checks that tell you where to look.</p>
+        </div>
+        <div class="feature-tabs" role="tablist" aria-label="GST return features">
+          <button class="feature-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="feature-g1" id="tab-g1" data-feature="g1">GSTR-1</button>
+          <button class="feature-tab" type="button" role="tab" aria-selected="false" aria-controls="feature-g2b" id="tab-g2b" data-feature="g2b">GSTR-2B</button>
+          <button class="feature-tab" type="button" role="tab" aria-selected="false" aria-controls="feature-g3b" id="tab-g3b" data-feature="g3b">GSTR-3B</button>
+          <span class="feature-tabs__pill" aria-hidden="true"></span>
+        </div>
+        <div class="feature-progress" aria-hidden="true"><span data-feature-progress></span></div>
+        <div class="feature-panels">
+          <article class="feature-panel is-active" id="feature-g1" role="tabpanel" aria-labelledby="tab-g1" data-feature-panel="g1">
+            <div class="feature-panel__sheet">
+              <div class="feature-sheet">
+                <div class="feature-sheet__bar"><span>GSTR-1</span><span>B2B</span><i>DEMO</i></div>
+                <div class="feature-sheet__row feature-sheet__row--head"><span>GSTIN</span><span>Invoice</span><span>Taxable</span><span>Tax</span></div>
+                <div class="feature-sheet__row" style="--i:0"><span>27AA…F1Z5</span><span>INV-041</span><span>2,40,000</span><span>43,200</span></div>
+                <div class="feature-sheet__row" style="--i:1"><span>27AB…K2Z1</span><span>INV-042</span><span>1,85,000</span><span>33,300</span></div>
+                <div class="feature-sheet__row" style="--i:2"><span>27AC…M4Z8</span><span>INV-043</span><span>96,000</span><span>17,280</span></div>
+                <div class="feature-sheet__row feature-sheet__row--total"><span>Total</span><span>197 docs</span><span>52,10,000</span><span>9,37,800</span></div>
+              </div>
+            </div>
+            <div class="feature-panel__copy">
+              <p class="eyebrow">Sales side</p>
+              <h3>Every GSTR-1 section, not just B2B.</h3>
+              <p>Invoices, credit notes, exports, advances, HSN, documents and amendments — flattened into filterable sheets with section totals and a reconciliation block.</p>
+              <ul class="check-list">
+                <li><span></span>B2B, B2BA, B2CL, B2CSA</li>
+                <li><span></span>CDNR, CDNRA, CDNUR, CDNURA</li>
+                <li><span></span>Exports, advances, TXP, HSN, documents</li>
+                <li><span></span>Data Quality, Source Files and Notes</li>
+              </ul>
+            </div>
+          </article>
+          <article class="feature-panel" id="feature-g2b" role="tabpanel" aria-labelledby="tab-g2b" data-feature-panel="g2b" hidden>
+            <div class="feature-panel__sheet">
+              <div class="feature-sheet">
+                <div class="feature-sheet__bar"><span>GSTR-2B</span><span>ITC</span><i>DEMO</i></div>
+                <div class="feature-sheet__row feature-sheet__row--head"><span>Supplier</span><span>Docs</span><span>ITC available</span><span>Status</span></div>
+                <div class="feature-sheet__row" style="--i:0"><span>Alpha Supplies</span><span>12</span><span>1,84,000</span><span>Available</span></div>
+                <div class="feature-sheet__row" style="--i:1"><span>Beta Traders</span><span>8</span><span>96,400</span><span>Available</span></div>
+                <div class="feature-sheet__row" style="--i:2"><span>Gamma Co</span><span>3</span><span>—</span><span>Rejected</span></div>
+                <div class="feature-sheet__row feature-sheet__row--total"><span>Total</span><span>23 docs</span><span>2,80,400</span><span>—</span></div>
+              </div>
+            </div>
+            <div class="feature-panel__copy">
+              <p class="eyebrow">Purchase side</p>
+              <h3>ITC you can trace back to the document.</h3>
+              <p>Available, not available and rejected ITC, supplier summaries and every document section — plus a reconciliation block that compares computed detail with the portal’s own totals.</p>
+              <ul class="check-list">
+                <li><span></span>B2B, B2BA, CDNR, CDNRA</li>
+                <li><span></span>ISD, ISDA, IMPG, IMPGSEZ</li>
+                <li><span></span>ECOM, ECOMA, rejected and pending</li>
+                <li><span></span>Supplier summary, HSN, reconciliation</li>
+              </ul>
+            </div>
+          </article>
+          <article class="feature-panel" id="feature-g3b" role="tabpanel" aria-labelledby="tab-g3b" data-feature-panel="g3b" hidden>
+            <div class="feature-panel__sheet">
+              <div class="feature-sheet">
+                <div class="feature-sheet__bar"><span>GSTR-3B</span><span>PAYMENT</span><i>DEMO</i></div>
+                <div class="feature-sheet__row feature-sheet__row--head"><span>Head</span><span>Tax</span><span>Cash</span><span>ITC</span></div>
+                <div class="feature-sheet__row" style="--i:0"><span>IGST</span><span>20,000</span><span>20,000</span><span>—</span></div>
+                <div class="feature-sheet__row" style="--i:1"><span>CGST</span><span>3,48,300</span><span>2,26,300</span><span>1,22,000</span></div>
+                <div class="feature-sheet__row" style="--i:2"><span>SGST</span><span>3,48,300</span><span>2,26,300</span><span>1,22,000</span></div>
+                <div class="feature-sheet__row feature-sheet__row--total"><span>Total</span><span>7,16,600</span><span>4,72,600</span><span>2,44,000</span></div>
+              </div>
+              <div class="tax-bars" aria-hidden="true">
+                <span style="--w:66%">Cash</span><span style="--w:34%">ITC</span>
+              </div>
+            </div>
+            <div class="feature-panel__copy">
+              <p class="eyebrow">Summary return</p>
+              <h3>Liability, ITC and payment in one view.</h3>
+              <p>Table 3.1 and 3.2, ITC table 4, declared interest and late fee, cash/ITC/NLS settlement, closing balances, liability breakup and a reconciliation sheet that does the arithmetic for you.</p>
+              <ul class="check-list">
+                <li><span></span>3.1(a)–(e), 3.2, e-commerce, inward supplies</li>
+                <li><span></span>4(A)–(D) with section subtotals</li>
+                <li><span></span>Tax paid with cross-utilisation and NLS</li>
+                <li><span></span>Liability breakup, closing balances, checks</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <div class="sheet-map" data-reveal>
+          <p class="eyebrow">Inside the workbook</p>
+          <ul>
+            <li>Summary</li><li>3.1 Outward</li><li>3.2 Inter-State</li><li>E-Commerce</li><li>Inward</li><li>ITC</li><li>Tax Paid</li><li>Closing Balances</li><li>Declaration</li><li>Liability Breakup</li><li>Reconciliation</li><li>Data Quality</li><li>Source Files</li><li>Notes</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section underhood" id="under-the-hood">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>Under the hood</p>
+            <h2 data-reveal style="--reveal-delay:80ms">A pipeline you can inspect.<br><em>Not a black box.</em></h2>
+          </div>
+          <p class="lede" data-reveal style="--reveal-delay:140ms">Every stage runs in your browser. The portal session stays where it is; the parsers are pure functions; the XLSX writer has no dependency. You can read every line that touches a number.</p>
+        </div>
+        <div class="architecture" data-reveal>
+          <div class="arch-node">
+            <span class="arch-node__label">01 / PORTAL</span>
+            <h3>Your GST session</h3>
+            <p>The return dashboard tab you already authenticated.</p>
+            <div class="arch-tags"><span>return.gst.gov.in</span><span>same-origin</span></div>
+          </div>
+          <div class="arch-flow arch-flow--one" aria-hidden="true"><span></span></div>
+          <div class="arch-node arch-node--core">
+            <span class="arch-node__label">02 / LOCAL</span>
+            <h3>Fetch · validate · normalise</h3>
+            <p>Pure JavaScript modules. No server hop, no third-party request.</p>
+            <div class="arch-modules"><span>gstr1.js</span><span>gstr2b.js</span><span>gstr3b.js</span><span>xlsx.js</span></div>
+          </div>
+          <div class="arch-flow arch-flow--two" aria-hidden="true"><span></span></div>
+          <div class="arch-node">
+            <span class="arch-node__label">03 / OUTPUT</span>
+            <h3>Review-ready XLSX</h3>
+            <p>Written straight to Downloads, with checks and notes.</p>
+            <div class="arch-file"><span>Summary</span><span>3.1</span><span>ITC</span><span>Tax Paid</span></div>
+          </div>
+        </div>
+        <div class="underhood__grid">
+          <article data-reveal style="--reveal-delay:0ms"><span>01</span><h3>Session, not credentials</h3><p>The extension reads the tab you already authenticated. It never sees, stores or uploads your GST password.</p></article>
+          <article data-reveal style="--reveal-delay:80ms"><span>02</span><h3>Pure normalisers</h3><p>Each return has a pure parser: JSON in, one predictable model out. No DOM, no chrome APIs, no hidden state.</p></article>
+          <article data-reveal style="--reveal-delay:160ms"><span>03</span><h3>One writer, no dependency</h3><p>The XLSX container is built in the browser. No SheetJS, no server, no external request to generate a file.</p></article>
+        </div>
+        <div class="checks-panel" data-reveal>
+          <div class="checks-panel__head">
+            <div>
+              <p class="eyebrow">What gets checked</p>
+              <h3>Arithmetic before presentation.</h3>
+            </div>
+            <span class="checks-panel__badge">DETERMINISTIC</span>
+          </div>
+          <div class="checks-panel__grid">
+            <div><span class="check-dot"></span>3.1 output vs ledger tax</div>
+            <div><span class="check-dot"></span>4(A) − 4(B) vs 4(C)</div>
+            <div><span class="check-dot"></span>Debit vs settled</div>
+            <div><span class="check-dot"></span>TT_VAL vs settled</div>
+            <div><span class="check-dot"></span>Liability breakup vs 3.1</div>
+            <div><span class="check-dot"></span>Closing balances non-negative</div>
+          </div>
+          <p class="checks-panel__note">Tolerances allow the portal’s rupee rounding. A “Review” flag is a prompt to investigate, not a filing decision.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo" id="demo">
+      <div class="container">
+        <div class="section-head section-head--dark">
+          <div>
+            <p class="eyebrow" data-reveal>Live workbench</p>
+            <h2 data-reveal style="--reveal-delay:80ms">Don’t take my word for it.<br><em>Build one.</em></h2>
+          </div>
+          <p class="lede lede--dark" data-reveal style="--reveal-delay:140ms">This is the real generator, running in your browser on synthetic GSTR-1, GSTR-2B and GSTR-3B data. No portal call, no login, no client data.</p>
+        </div>
+        <div class="demo-switch" role="group" aria-label="Choose a return for the demo" data-reveal>
+          <button class="demo-switch__btn is-active" type="button" aria-pressed="true" data-demo-type="g1">GSTR-1</button>
+          <button class="demo-switch__btn" type="button" aria-pressed="false" data-demo-type="g2b">GSTR-2B</button>
+          <button class="demo-switch__btn" type="button" aria-pressed="false" data-demo-type="g3b">GSTR-3B</button>
+        </div>
+        <div class="workbench" data-demo>
+          <div class="workbench__bar">
+            <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
+            <em>GST Return Kit / workbench</em>
+            <span class="workbench__badge">SYNTHETIC DATA</span>
+          </div>
+          <div class="workbench__body">
+            <div class="workbench__code">
+              <div class="code-head"><span data-demo-file>sample-gstr1.json</span><span data-demo-returns>1 return</span></div>
+              <pre data-demo-code="g3b" hidden><code><span class="tok-key">"gstin"</span>: <span class="tok-str">"27ABCDE1234F1Z5"</span>,
+<span class="tok-key">"ret_period"</span>: <span class="tok-str">"042025"</span>,
+<span class="tok-key">"sup_details"</span>: {
+  <span class="tok-key">"osup_det"</span>: {
+    <span class="tok-key">"txval"</span>: <span class="tok-num">1250000</span>,
+    <span class="tok-key">"camt"</span>: <span class="tok-num">112500</span>,
+    <span class="tok-key">"samt"</span>: <span class="tok-num">112500</span>
+  }
+},
+<span class="tok-key">"itc_elg"</span>: { <span class="tok-comment">…</span> },
+<span class="tok-key">"taxpayble"</span>: { <span class="tok-comment">…</span> },
+<span class="tok-key">"qn"</span>: { <span class="tok-comment">…</span> }</code></pre>
+              <pre data-demo-code="g1"><code><span class="tok-key">"gstin"</span>: <span class="tok-str">"27ABCDE1234F1Z5"</span>,
+<span class="tok-key">"fp"</span>: <span class="tok-str">"042025"</span>,
+<span class="tok-key">"b2b"</span>: [
+  {
+    <span class="tok-key">"ctin"</span>: <span class="tok-str">"27AAAAA0000A1Z5"</span>,
+    <span class="tok-key">"inv"</span>: [ <span class="tok-comment">…</span> ]
+  }
+],
+<span class="tok-key">"b2cs"</span>: [ <span class="tok-comment">…</span> ],
+<span class="tok-key">"cdnr"</span>: [ <span class="tok-comment">…</span> ],
+<span class="tok-key">"hsn"</span>: { <span class="tok-comment">…</span> },
+<span class="tok-key">"doc_issue"</span>: { <span class="tok-comment">…</span> }</code></pre>
+              <pre data-demo-code="g2b" hidden><code><span class="tok-key">"gstin"</span>: <span class="tok-str">"27ABCDE1234F1Z5"</span>,
+<span class="tok-key">"rtnprd"</span>: <span class="tok-str">"042025"</span>,
+<span class="tok-key">"docdata"</span>: {
+  <span class="tok-key">"b2b"</span>: [ <span class="tok-comment">…</span> ],
+  <span class="tok-key">"cdnr"</span>: [ <span class="tok-comment">…</span> ],
+  <span class="tok-key">"isd"</span>: [ <span class="tok-comment">…</span> ],
+  <span class="tok-key">"impg"</span>: [ <span class="tok-comment">…</span> ]
+},
+<span class="tok-key">"itcsumm"</span>: { <span class="tok-comment">…</span> },
+<span class="tok-key">"cpsumm"</span>: { <span class="tok-comment">…</span> }</code></pre>
+              <div class="code-foot"><span class="dot"></span> Same normaliser as the extension</div>
+            </div>
+            <div class="workbench__panel">
+              <div class="panel-head">
+                <span class="panel-kicker">Sample workbook</span>
+                <span class="panel-status" data-demo-status aria-live="polite">Ready</span>
+              </div>
+              <h3 data-demo-title>GSTR-1 · April 2025</h3>
+              <p data-demo-description>29 sheets, invoice-level detail: B2B, B2CL, B2CS, credit notes, exports, HSN and reconciliation.</p>
+              <button class="btn btn--solid btn--wide" type="button" data-demo-run>
+                Generate sample workbook
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"></path></svg>
+              </button>
+              <div class="demo-progress" aria-hidden="true"><span data-demo-bar></span></div>
+              <ol class="demo-steps" data-demo-steps>
+                <li data-demo-step="read"><span></span>Read sample JSON</li>
+                <li data-demo-step="normalize"><span></span>Normalise return data</li>
+                <li data-demo-step="build"><span></span>Build workbook model</li>
+                <li data-demo-step="write"><span></span>Write XLSX</li>
+              </ol>
+              <p class="demo-error" data-demo-error role="alert" hidden></p>
+              <div class="demo-result" data-demo-result role="status" aria-live="polite" hidden>
+                <div class="demo-result__grid">
+                  <div><span>Periods</span><strong data-demo-stat="periods">—</strong></div>
+                  <div><span>Sheets</span><strong data-demo-stat="sheets">—</strong></div>
+                  <div><span>Rows</span><strong data-demo-stat="rows">—</strong></div>
+                  <div><span data-demo-stat-label>Taxable</span><strong data-demo-stat="value">—</strong></div>
+                </div>
+                <div class="demo-sheets" data-demo-sheets aria-hidden="true"></div>
+                <div class="demo-result__actions">
+                  <a class="btn btn--solid" data-demo-download download>Download .xlsx</a>
+                  <button class="btn btn--ghost" type="button" data-demo-reset>Run again</button>
+                </div>
+                <p class="demo-result__note">Demo GSTIN · synthetic figures · no portal connection</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="demo__note" data-reveal>No data leaves this page. The download is generated from the sample file that ships with the site.</p>
+      </div>
+    </section>
+
+    <section class="section automation" id="approach">
+      <div class="container">
+        <div class="section-head section-head--dark">
+          <div>
+            <p class="eyebrow" data-reveal>Automation, with a human signature</p>
+            <h2 data-reveal style="--reveal-delay:80ms">AI can write the tool.<br><em>It should not guess the tax.</em></h2>
+          </div>
+          <p class="lede lede--dark" data-reveal style="--reveal-delay:140ms">AI compressed the build: code, tests, edge cases, documentation. The product itself stays deterministic. Every figure can be traced back to the portal JSON.</p>
+        </div>
+        <div class="automation__grid">
+          <div class="auto-flow" data-reveal>
+            <div class="auto-node"><span>01</span><strong>AI-assisted build</strong><small>code · tests · edge cases</small></div>
+            <div class="auto-connector" aria-hidden="true"><span></span></div>
+            <div class="auto-node auto-node--core"><span>02</span><strong>Deterministic core</strong><small>rules · totals · reconciliation</small></div>
+            <div class="auto-connector" aria-hidden="true"><span></span></div>
+            <div class="auto-node"><span>03</span><strong>Human review</strong><small>judgment · sign-off · filing</small></div>
+          </div>
+          <div class="auto-copy" data-reveal style="--reveal-delay:100ms">
+            <p class="pull-quote">“AI is a lever, not a ledger.”</p>
+            <p>Automation is for the repeatable work: extracting, reshaping, checking, formatting. AI is for leverage: building faster and handling the messy edges. The final call stays with a person.</p>
+            <div class="auto-tags"><span>AI-assisted development</span><span>No model in the calculation path</span></div>
+          </div>
+        </div>
+        <div class="auto-cards">
+          <article data-reveal style="--reveal-delay:0ms"><span>01</span><h3>Automate the repeatable</h3><p>Portal downloads, JSON normalisation, workbook formatting, total checks. The work that should never be manual twice.</p></article>
+          <article data-reveal style="--reveal-delay:100ms"><span>02</span><h3>Use AI as leverage</h3><p>Build faster, test harder, explore edge cases. AI is a build partner, not a black-box calculator.</p></article>
+          <article data-reveal style="--reveal-delay:200ms"><span>03</span><h3>Keep judgment human</h3><p>Reconciliation flags exceptions. It does not decide what to file. That remains with the professional.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section privacy" id="privacy">
+      <div class="container privacy__grid">
+        <div class="section-head section-head--dark">
+          <div>
+            <p class="eyebrow" data-reveal>Privacy by architecture</p>
+            <h2 data-reveal style="--reveal-delay:80ms">Your GSTIN never<br><em>leaves your browser.</em></h2>
+          </div>
+          <p class="lede lede--dark" data-reveal style="--reveal-delay:140ms">No server, no analytics, no credential storage. The extension uses the portal session you already have open, and writes the workbook straight to your Downloads folder.</p>
+        </div>
+        <div class="privacy-visual" data-reveal>
+          <div class="privacy-ring privacy-ring--one"></div>
+          <div class="privacy-ring privacy-ring--two"></div>
+          <div class="privacy-core">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <span>LOCAL</span>
+          </div>
+          <span class="orbit-chip orbit-chip--a">No backend</span>
+          <span class="orbit-chip orbit-chip--b">No telemetry</span>
+          <span class="orbit-chip orbit-chip--c">No credential storage</span>
+          <span class="orbit-chip orbit-chip--d">Local XLSX</span>
+        </div>
+      </div>
+      <div class="container privacy__cards">
+        <article data-reveal style="--reveal-delay:0ms"><span class="privacy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"></path><path d="M8 7V5h8v2"></path></svg></span><h3>No backend</h3><p>Nothing is uploaded. There is no account, no server and no queue to maintain.</p></article>
+        <article data-reveal style="--reveal-delay:100ms"><span class="privacy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"></path></svg></span><h3>No telemetry</h3><p>No analytics, no remote config, no error upload. The only network calls are to the GST portal.</p></article>
+        <article data-reveal style="--reveal-delay:200ms"><span class="privacy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span><h3>No credential storage</h3><p>Your GST login stays in the portal tab. The extension never reads or stores passwords or tokens.</p></article>
+        <article data-reveal style="--reveal-delay:300ms"><span class="privacy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v5h5"></path></svg></span><h3>Local files</h3><p>Workbooks are written to Downloads. Only small status flags are kept so the popup can show what is ready.</p></article>
+      </div>
+    </section>
+
+    <section class="section section--paper install" id="install">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>Install</p>
+            <h2 data-reveal style="--reveal-delay:80ms">Load it in<br><em>under a minute.</em></h2>
+          </div>
+          <p class="lede" data-reveal style="--reveal-delay:140ms">Download the release, extract it, and load it as an unpacked extension. Chrome 110+ or any Chromium browser. You still log in to the GST portal yourself.</p>
+        </div>
+        <div class="install__steps">
+          <article data-reveal style="--reveal-delay:0ms"><span class="install__num">01</span><h3>Download the release</h3><p>Grab the latest ZIP from GitHub Releases and extract it. Keep the folder in a stable location.</p></article>
+          <article data-reveal style="--reveal-delay:100ms"><span class="install__num">02</span><h3>Open extensions</h3><p>Go to <code>chrome://extensions</code> and enable <strong>Developer mode</strong> in the top-right corner.</p></article>
+          <article data-reveal style="--reveal-delay:200ms"><span class="install__num">03</span><h3>Load unpacked</h3><p>Click <strong>Load unpacked</strong>, choose the extracted folder, and pin the extension. You’re ready.</p></article>
+        </div>
+        <div class="copy-line" data-reveal>
+          <span>Quick open</span>
+          <code>chrome://extensions</code>
+          <button type="button" data-copy="chrome://extensions" aria-live="polite">Copy</button>
+        </div>
+        <div class="install__cta" data-reveal>
+          <a class="btn btn--solid" href="https://github.com/your-username/gst-return-kit/releases/latest" target="_blank" rel="noreferrer">Download v0.1.0 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"></path></svg></a>
+          <a class="btn btn--ghost" href="https://github.com/your-username/gst-return-kit#readme" target="_blank" rel="noreferrer">Read the README</a>
+        </div>
+        <p class="install__note">Unofficial personal project. Not affiliated with GSTN. Does not file returns and does not provide tax advice. Verify every figure before use.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__top">
+      <div class="footer__brand">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="1" y="1" width="7" height="7" rx="1.5"></rect><rect x="10.5" y="1" width="7" height="7" rx="1.5"></rect><rect x="20" y="1" width="7" height="7" rx="1.5"></rect>
+          <rect x="1" y="10.5" width="7" height="7" rx="1.5"></rect><rect x="10.5" y="10.5" width="7" height="7" rx="1.5" class="is-live"></rect><rect x="20" y="10.5" width="7" height="7" rx="1.5"></rect>
+          <rect x="1" y="20" width="7" height="7" rx="1.5"></rect><rect x="10.5" y="20" width="7" height="7" rx="1.5"></rect><rect x="20" y="20" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>GST Return Kit</span>
+      </div>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#how">How it works</a><a href="#features">Features</a><a href="#under-the-hood">Under the hood</a><a href="#demo">Demo</a><a href="#privacy">Privacy</a><a href="#install">Install</a>
+      </nav>
+      <a class="btn btn--ghost btn--small" href="https://github.com/your-username/gst-return-kit" target="_blank" rel="noreferrer">GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"></path></svg></a>
+    </div>
+    <div class="container footer__bottom">
+      <p>Unofficial personal project. Not affiliated with GSTN or any government body. Does not file returns. No warranty; verify every figure.</p>
+      <p><span>MIT</span> · <span>Local-only</span> · <span>v0.1.0</span></p>
+    </div>
+  </footer>
+</body>
+</html>

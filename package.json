@@ -1,0 +1,13 @@
+{
+  "name": "gst-return-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Unofficial local Chrome extension that turns GST portal return data into Excel workbooks.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/portal.test.mjs tests/zip.test.mjs tests/xlsx.test.mjs tests/gstr1.test.mjs tests/gstr2b.test.mjs tests/gstr3b.test.mjs tests/demo.test.mjs",
+    "check": "node --check background.js && node --check popup.js && node --check lib/portal.js && node --check lib/zip.js && node --check lib/xlsx.js && node --check lib/gstr1.js && node --check lib/gstr2b.js && node --check lib/gstr3b.js",
+    "build:demo": "node scripts/build-single-demo.mjs"
+  }
+}

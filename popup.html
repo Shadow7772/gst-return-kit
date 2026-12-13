@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GST Return Kit</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"></path>
+            <path d="M14 4v5h5"></path>
+            <path d="M12 11v5"></path>
+            <path d="m9.5 13.5 2.5 2.5 2.5-2.5"></path>
+            <path d="M8.5 18h7"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>GST Return Kit</h1>
+          <p>Personal downloads · no account</p>
+        </div>
+      </div>
+      <button id="openPortalBtn" class="icon-btn" type="button" title="Open the GST Return Dashboard" aria-label="Open the GST Return Dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 3h7v7"></path>
+          <path d="M21 3l-9 9"></path>
+          <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <section id="connectPanel" class="panel connect">
+      <div class="connect-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12h6"></path>
+          <path d="M9 7H7a5 5 0 0 0 0 10h2"></path>
+          <path d="M15 7h2a5 5 0 0 1 0 10h-2"></path>
+        </svg>
+      </div>
+      <h2 id="connectTitle">Reading the GST portal</h2>
+      <p id="connectMessage">Reading your existing GST session from the open Return Dashboard. No credentials are requested or stored.</p>
+      <div class="connect-actions">
+        <button id="connectActionBtn" class="btn primary" type="button">Open Return Dashboard</button>
+        <button id="retryBtn" class="btn" type="button">Retry</button>
+        <button id="connectConvertBtn" class="btn" type="button" title="Convert already-downloaded GSTR-1 ZIP or JSON files">Convert GSTR-1</button>
+        <button id="connectConvert2bBtn" class="btn" type="button" title="Convert already-downloaded GSTR-2B JSON or ZIP files">Convert GSTR-2B</button>
+        <button id="connectConvert3bBtn" class="btn" type="button" title="Convert already-downloaded GSTR-3B JSON files">Convert GSTR-3B</button>
+      </div>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="panel taxpayer">
+        <div class="taxpayer-left">
+          <div id="taxpayerAvatar" class="avatar" aria-hidden="true">G</div>
+          <div class="taxpayer-text">
+            <h2 id="taxpayerName">Taxpayer</h2>
+            <div class="taxpayer-meta">
+              <span id="taxpayerGstin">—</span>
+              <span class="dot" aria-hidden="true">·</span>
+              <span id="taxpayerStatus" class="status-text">Unknown</span>
+            </div>
+          </div>
+        </div>
+        <div class="connection" title="Connected to the GST Return Dashboard">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="connectionText">Connected</span>
+        </div>
+      </div>
+
+      <div id="navSwitch" class="nav-switch" role="group" aria-label="Return navigation">
+        <button id="navReturnsBtn" class="active" type="button" aria-pressed="true">Returns</button>
+        <button id="navAnnualBtn" type="button" aria-pressed="false">Annual Returns</button>
+      </div>
+
+      <div class="controls">
+        <div id="modeSwitch" class="mode-switch" role="group" aria-label="Period view">
+          <button id="modeFyBtn" type="button" aria-pressed="true">FY</button>
+          <button id="modeCustomBtn" type="button" aria-pressed="false">Custom</button>
+        </div>
+        <label id="fyField" class="field" for="fySelect" title="The table shows this financial year.">
+          <span>Financial year</span>
+          <select id="fySelect"></select>
+        </label>
+        <button id="refreshBtn" class="btn" type="button">Refresh</button>
+      </div>
+
+      <div id="monthlyTabs" class="tabs" role="tablist" aria-label="Return type">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-return="G3B">GSTR-3B</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-return="G1">GSTR-1</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-return="G2B">GSTR-2B</button>
+      </div>
+
+      <div id="bulkBar" class="bulk-bar">
+        <button id="bulkGenerateBtn" class="btn" type="button" title="Ask the GST portal to generate every filed GSTR-1 period for this financial year">Generate all</button>
+        <button id="bulkDownloadBtn" class="btn" type="button" title="Download every filed period for the active return, one at a time">Download all</button>
+        <button id="bulkExcelBtn" class="btn" type="button" title="Build one Excel workbook from every GSTR-1 period currently shown">Excel all</button>
+        <button id="bulkConvertBtn" class="btn" type="button" title="Convert already-downloaded GSTR-1 ZIP or JSON files">Convert GSTR-1</button>
+        <button id="bulkConvert2bBtn" class="btn" type="button" title="Convert already-downloaded GSTR-2B JSON or ZIP files">Convert GSTR-2B</button>
+        <button id="bulkConvert3bBtn" class="btn" type="button" title="Convert already-downloaded GSTR-3B JSON files">Convert GSTR-3B</button>
+        <span id="bulkStatus" class="bulk-status" role="status" aria-live="polite"></span>
+        <button id="bulkStopBtn" class="btn tiny" type="button" hidden>Stop</button>
+      </div>
+
+      <div id="customRangePanel" hidden>
+        <div class="range-bar">
+          <span class="range-label">Custom range</span>
+          <select id="rangeFromMonth" aria-label="From month"></select>
+          <input id="rangeFromYear" type="number" min="2017" max="2100" inputmode="numeric" aria-label="From year">
+          <span class="range-to">to</span>
+          <select id="rangeToMonth" aria-label="To month"></select>
+          <input id="rangeToYear" type="number" min="2017" max="2100" inputmode="numeric" aria-label="To year">
+          <button id="rangeApplyBtn" class="btn tiny" type="button" title="Apply the range to the table">Apply</button>
+        </div>
+        <div class="range-actions">
+          <button id="rangeGenerateBtn" class="btn" type="button" title="Generate GSTR-1 for every period in the range">Generate range</button>
+          <button id="rangeDownloadBtn" class="btn" type="button" title="Download every period in the range (JSON or offline ZIP)">Download range JSON</button>
+          <button id="rangeExcelBtn" class="btn" type="button" title="Build one Excel workbook from every period in the range">Excel range</button>
+          <span id="rangeSummary" class="range-summary" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div id="annualPanel" class="panel annual-panel" hidden>
+        <div class="annual-head">
+          <div class="annual-title">
+            <span class="annual-kicker">GSTR-9 · Annual return</span>
+            <strong id="annualFyLabel">FY —</strong>
+          </div>
+          <span id="annualStatusPill" class="pill muted">Not checked</span>
+        </div>
+        <div id="annualDocs" class="annual-docs"></div>
+        <div class="annual-actions">
+          <button id="annualDownloadAllBtn" class="btn" type="button">Download all system documents</button>
+          <button id="annualOpenBtn" class="btn tiny" type="button">Open Annual Return</button>
+        </div>
+        <p id="annualNote" class="annual-note"></p>
+      </div>
+
+      <div id="periodTablePanel" class="panel table-panel">
+        <table aria-label="Return periods">
+          <thead>
+            <tr>
+              <th scope="col">Period</th>
+              <th id="filingHeader" scope="col">Filing</th>
+              <th scope="col">File</th>
+              <th scope="col" class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="periodRows"></tbody>
+        </table>
+        <div id="tableMessage" class="table-message" hidden></div>
+      </div>
+
+      <p id="hint" class="hint"></p>
+    </section>
+
+    <details id="diag" class="diag">
+      <summary>
+        <span>Diagnostics</span>
+        <span id="logCount" class="log-count">0</span>
+      </summary>
+      <div class="diag-actions">
+        <button id="copyLogsBtn" class="btn tiny" type="button">Copy logs</button>
+        <button id="clearLogsBtn" class="btn tiny" type="button">Clear</button>
+      </div>
+      <ul id="logList" class="log-list" aria-live="polite"></ul>
+    </details>
+
+    <footer class="footer">
+      <span>Runs locally</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>Uses your GST session</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>No telemetry</span>
+    </footer>
+  </div>
+
+  <input id="jsonFileInput" type="file" accept=".json,.zip,application/json,application/zip" multiple hidden>
+  <input id="json2bFileInput" type="file" accept=".json,.zip,application/json,application/zip" multiple hidden>
+  <input id="json3bFileInput" type="file" accept=".json,application/json" multiple hidden>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

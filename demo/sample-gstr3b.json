@@ -1,0 +1,974 @@
+{
+  "returns": [
+    {
+      "gstin": "27ABCDE1234F1Z5",
+      "ret_period": "042025",
+      "sysint_updated": "Y",
+      "sup_details": {
+        "osup_det": {
+          "txval": 1250000,
+          "iamt": 0,
+          "camt": 112500,
+          "samt": 112500,
+          "csamt": 0
+        },
+        "osup_zero": {
+          "txval": 50000,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        },
+        "osup_nil_exmp": {
+          "txval": 20000,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        },
+        "isup_rev": {
+          "txval": 0,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        },
+        "osup_nongst": {
+          "txval": 2000,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        }
+      },
+      "inter_sup": {
+        "unreg_details": [
+          {
+            "pos": "27",
+            "txval": 30000,
+            "iamt": 5400,
+            "camt": 0,
+            "samt": 0,
+            "csamt": 0
+          }
+        ],
+        "comp_details": [],
+        "uin_details": []
+      },
+      "eco_dtls": {
+        "eco_sup": {
+          "txval": 10000,
+          "iamt": 0,
+          "camt": 900,
+          "samt": 900,
+          "csamt": 0
+        },
+        "eco_reg_sup": {
+          "txval": 2000
+        }
+      },
+      "inward_sup": {
+        "isup_details": [
+          {
+            "ty": "GST",
+            "inter": 12000,
+            "intra": 18000
+          },
+          {
+            "ty": "NONGST",
+            "inter": 0,
+            "intra": 5000
+          }
+        ]
+      },
+      "itc_elg": {
+        "itc_avl": [
+          {
+            "ty": "IMPG",
+            "iamt": 3000
+          },
+          {
+            "ty": "ISRC",
+            "iamt": 0
+          },
+          {
+            "ty": "ISD",
+            "camt": 0,
+            "samt": 0
+          },
+          {
+            "ty": "IMPS",
+            "camt": 0,
+            "samt": 0
+          },
+          {
+            "ty": "OTH",
+            "camt": 42000,
+            "samt": 42000,
+            "csamt": 0
+          }
+        ],
+        "itc_rev": [
+          {
+            "ty": "RUL",
+            "camt": 1500,
+            "samt": 1500,
+            "csamt": 0
+          },
+          {
+            "ty": "OTH",
+            "camt": 0,
+            "samt": 0,
+            "csamt": 0
+          }
+        ],
+        "itc_inelg": [
+          {
+            "ty": "RUL",
+            "camt": 2000,
+            "samt": 2000,
+            "csamt": 0
+          },
+          {
+            "ty": "OTH",
+            "camt": 0,
+            "samt": 0,
+            "csamt": 0
+          }
+        ],
+        "itc_net": {
+          "iamt": 3000,
+          "camt": 40500,
+          "samt": 40500,
+          "csamt": 0
+        }
+      },
+      "intr_ltfee": {
+        "intr_details": {
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        },
+        "ltfee_details": {
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        }
+      },
+      "taxpayble": {
+        "returnsDbCdredList": {
+          "tax_pay": [
+            {
+              "igst": {
+                "tx": 0,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 0
+              },
+              "cgst": {
+                "tx": 112500,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 112500
+              },
+              "sgst": {
+                "tx": 112500,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 112500
+              },
+              "cess": {
+                "tx": 0,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 0
+              },
+              "debit_id": "DC-DEMO-0425",
+              "trandate": "20-05-2025"
+            }
+          ],
+          "net_tax_pay": [
+            {
+              "igst": {
+                "tx": 0,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 0
+              },
+              "cgst": {
+                "tx": 112500,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 112500
+              },
+              "sgst": {
+                "tx": 112500,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 112500
+              },
+              "cess": {
+                "tx": 0,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 0
+              },
+              "debit_id": "AC-042025",
+              "trandate": "20-05-2025"
+            }
+          ],
+          "tax_paid": {
+            "pd_by_cash": [
+              {
+                "igst": {
+                  "tx": 0,
+                  "intr": 0,
+                  "pen": 0,
+                  "fee": 0,
+                  "oth": 0,
+                  "tot": 0
+                },
+                "cgst": {
+                  "tx": 72000,
+                  "intr": 0,
+                  "pen": 0,
+                  "fee": 0,
+                  "oth": 0,
+                  "tot": 72000
+                },
+                "sgst": {
+                  "tx": 72000,
+                  "intr": 0,
+                  "pen": 0,
+                  "fee": 0,
+                  "oth": 0,
+                  "tot": 72000
+                },
+                "cess": {
+                  "tx": 0,
+                  "intr": 0,
+                  "pen": 0,
+                  "fee": 0,
+                  "oth": 0,
+                  "tot": 0
+                },
+                "debit_id": "DC-DEMO-0425",
+                "trandate": "20-05-2025"
+              }
+            ],
+            "pd_by_itc": [
+              {
+                "igst_igst_amt": 0,
+                "igst_cgst_amt": 0,
+                "igst_sgst_amt": 0,
+                "cgst_cgst_amt": 40500,
+                "cgst_igst_amt": 0,
+                "sgst_sgst_amt": 40500,
+                "sgst_igst_amt": 0,
+                "cess_cess_amt": 0,
+                "debit_id": "DI-042025",
+                "trandate": "20-05-2025"
+              }
+            ],
+            "pd_by_nls": []
+          }
+        },
+        "bal": {
+          "cash_bal": {
+            "igst_tot_bal": 5000,
+            "cgst_tot_bal": 0,
+            "sgst_tot_bal": 0,
+            "cess_tot_bal": 0
+          },
+          "itc_bal": {
+            "igst_bal": 3000,
+            "cgst_bal": 0,
+            "sgst_bal": 0,
+            "cess_bal": 0
+          }
+        },
+        "status": 2
+      },
+      "tt_val": {
+        "tt_csh_pd": 144000,
+        "tt_itc_pd": 81000,
+        "tt_pay": 0
+      },
+      "qn": {
+        "q1": "N",
+        "q2": "Y",
+        "q3": "Y",
+        "q4": "Y",
+        "q5": "Y",
+        "q6": "Y",
+        "q7": "N"
+      }
+    },
+    {
+      "gstin": "27ABCDE1234F1Z5",
+      "ret_period": "052025",
+      "sysint_updated": "Y",
+      "sup_details": {
+        "osup_det": {
+          "txval": 980000,
+          "iamt": 25000,
+          "camt": 88200,
+          "samt": 88200,
+          "csamt": 0
+        },
+        "osup_zero": {
+          "txval": 0,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        },
+        "osup_nil_exmp": {
+          "txval": 0,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        },
+        "isup_rev": {
+          "txval": 0,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        },
+        "osup_nongst": {
+          "txval": 0,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        }
+      },
+      "inter_sup": {
+        "unreg_details": [
+          {
+            "pos": "29",
+            "txval": 25000,
+            "iamt": 4500,
+            "camt": 0,
+            "samt": 0,
+            "csamt": 0
+          }
+        ],
+        "comp_details": [],
+        "uin_details": []
+      },
+      "eco_dtls": {
+        "eco_sup": {
+          "txval": 0,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        },
+        "eco_reg_sup": {
+          "txval": 0
+        }
+      },
+      "inward_sup": {
+        "isup_details": [
+          {
+            "ty": "GST",
+            "inter": 8000,
+            "intra": 6000
+          }
+        ]
+      },
+      "itc_elg": {
+        "itc_avl": [
+          {
+            "ty": "IMPG",
+            "iamt": 500
+          },
+          {
+            "ty": "ISRC",
+            "iamt": 0
+          },
+          {
+            "ty": "ISD",
+            "camt": 0,
+            "samt": 0
+          },
+          {
+            "ty": "IMPS",
+            "camt": 0,
+            "samt": 0
+          },
+          {
+            "ty": "OTH",
+            "camt": 20000,
+            "samt": 20000,
+            "csamt": 0
+          }
+        ],
+        "itc_rev": [
+          {
+            "ty": "RUL",
+            "camt": 0,
+            "samt": 0,
+            "csamt": 0
+          },
+          {
+            "ty": "OTH",
+            "camt": 0,
+            "samt": 0,
+            "csamt": 0
+          }
+        ],
+        "itc_inelg": [
+          {
+            "ty": "RUL",
+            "camt": 0,
+            "samt": 0,
+            "csamt": 0
+          },
+          {
+            "ty": "OTH",
+            "camt": 0,
+            "samt": 0,
+            "csamt": 0
+          }
+        ],
+        "itc_net": {
+          "iamt": 500,
+          "camt": 20000,
+          "samt": 20000,
+          "csamt": 0
+        }
+      },
+      "intr_ltfee": {
+        "intr_details": {
+          "iamt": 250,
+          "camt": 400,
+          "samt": 400,
+          "csamt": 0
+        },
+        "ltfee_details": {
+          "iamt": 0,
+          "camt": 100,
+          "samt": 100,
+          "csamt": 0
+        }
+      },
+      "taxpayble": {
+        "returnsDbCdredList": {
+          "tax_pay": [
+            {
+              "igst": {
+                "tx": 25000,
+                "intr": 250,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 25250
+              },
+              "cgst": {
+                "tx": 88200,
+                "intr": 400,
+                "pen": 100,
+                "fee": 0,
+                "oth": 0,
+                "tot": 88700
+              },
+              "sgst": {
+                "tx": 88200,
+                "intr": 400,
+                "pen": 100,
+                "fee": 0,
+                "oth": 0,
+                "tot": 88700
+              },
+              "cess": {
+                "tx": 0,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 0
+              },
+              "debit_id": "DC-DEMO-0525",
+              "trandate": "20-06-2025"
+            }
+          ],
+          "net_tax_pay": [
+            {
+              "igst": {
+                "tx": 25000,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 25000
+              },
+              "cgst": {
+                "tx": 88200,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 88200
+              },
+              "sgst": {
+                "tx": 88200,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 88200
+              },
+              "cess": {
+                "tx": 0,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 0
+              },
+              "debit_id": "AC-052025",
+              "trandate": "20-06-2025"
+            }
+          ],
+          "tax_paid": {
+            "pd_by_cash": [
+              {
+                "igst": {
+                  "tx": 25250,
+                  "intr": 0,
+                  "pen": 0,
+                  "fee": 0,
+                  "oth": 0,
+                  "tot": 25250
+                },
+                "cgst": {
+                  "tx": 68700,
+                  "intr": 0,
+                  "pen": 0,
+                  "fee": 0,
+                  "oth": 0,
+                  "tot": 68700
+                },
+                "sgst": {
+                  "tx": 68700,
+                  "intr": 0,
+                  "pen": 0,
+                  "fee": 0,
+                  "oth": 0,
+                  "tot": 68700
+                },
+                "cess": {
+                  "tx": 0,
+                  "intr": 0,
+                  "pen": 0,
+                  "fee": 0,
+                  "oth": 0,
+                  "tot": 0
+                },
+                "debit_id": "DC-DEMO-0525",
+                "trandate": "20-06-2025"
+              }
+            ],
+            "pd_by_itc": [
+              {
+                "igst_igst_amt": 0,
+                "igst_cgst_amt": 0,
+                "igst_sgst_amt": 0,
+                "cgst_cgst_amt": 20000,
+                "cgst_igst_amt": 0,
+                "sgst_sgst_amt": 20000,
+                "sgst_igst_amt": 0,
+                "cess_cess_amt": 0,
+                "debit_id": "DI-052025",
+                "trandate": "20-06-2025"
+              }
+            ],
+            "pd_by_nls": []
+          }
+        },
+        "bal": {
+          "cash_bal": {
+            "igst_tot_bal": 0,
+            "cgst_tot_bal": 0,
+            "sgst_tot_bal": 0,
+            "cess_tot_bal": 0
+          },
+          "itc_bal": {
+            "igst_bal": 0,
+            "cgst_bal": 0,
+            "sgst_bal": 0,
+            "cess_bal": 0
+          }
+        },
+        "status": 2
+      },
+      "tt_val": {
+        "tt_csh_pd": 162650,
+        "tt_itc_pd": 40000,
+        "tt_pay": 0
+      },
+      "qn": {
+        "q1": "N",
+        "q2": "Y",
+        "q3": "Y",
+        "q4": "Y",
+        "q5": "Y",
+        "q6": "Y",
+        "q7": "N"
+      }
+    },
+    {
+      "gstin": "27ABCDE1234F1Z5",
+      "ret_period": "062025",
+      "sysint_updated": "Y",
+      "sup_details": {
+        "osup_det": {
+          "txval": 1640000,
+          "iamt": -5000,
+          "camt": 147600,
+          "samt": 147600,
+          "csamt": 0
+        },
+        "osup_zero": {
+          "txval": 0,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        },
+        "osup_nil_exmp": {
+          "txval": 0,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        },
+        "isup_rev": {
+          "txval": 0,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        },
+        "osup_nongst": {
+          "txval": 0,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        }
+      },
+      "inter_sup": {
+        "unreg_details": [],
+        "comp_details": [],
+        "uin_details": []
+      },
+      "eco_dtls": {
+        "eco_sup": {
+          "txval": 0,
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        },
+        "eco_reg_sup": {
+          "txval": 0
+        }
+      },
+      "inward_sup": {
+        "isup_details": []
+      },
+      "itc_elg": {
+        "itc_avl": [
+          {
+            "ty": "IMPG",
+            "iamt": 0
+          },
+          {
+            "ty": "ISRC",
+            "iamt": 0
+          },
+          {
+            "ty": "ISD",
+            "camt": 0,
+            "samt": 0
+          },
+          {
+            "ty": "IMPS",
+            "camt": 0,
+            "samt": 0
+          },
+          {
+            "ty": "OTH",
+            "camt": 62000,
+            "samt": 62000,
+            "csamt": 0
+          }
+        ],
+        "itc_rev": [
+          {
+            "ty": "RUL",
+            "camt": 0,
+            "samt": 0,
+            "csamt": 0
+          },
+          {
+            "ty": "OTH",
+            "camt": 0,
+            "samt": 0,
+            "csamt": 0
+          }
+        ],
+        "itc_inelg": [
+          {
+            "ty": "RUL",
+            "camt": 0,
+            "samt": 0,
+            "csamt": 0
+          },
+          {
+            "ty": "OTH",
+            "camt": 0,
+            "samt": 0,
+            "csamt": 0
+          }
+        ],
+        "itc_net": {
+          "iamt": 0,
+          "camt": 62000,
+          "samt": 62000,
+          "csamt": 0
+        }
+      },
+      "intr_ltfee": {
+        "intr_details": {
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        },
+        "ltfee_details": {
+          "iamt": 0,
+          "camt": 0,
+          "samt": 0,
+          "csamt": 0
+        }
+      },
+      "taxpayble": {
+        "returnsDbCdredList": {
+          "tax_pay": [
+            {
+              "igst": {
+                "tx": -5000,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 0
+              },
+              "cgst": {
+                "tx": 147600,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 147600
+              },
+              "sgst": {
+                "tx": 147600,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 147600
+              },
+              "cess": {
+                "tx": 0,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 0
+              },
+              "debit_id": "DC-DEMO-0625",
+              "trandate": "20-07-2025"
+            }
+          ],
+          "net_tax_pay": [
+            {
+              "igst": {
+                "tx": -5000,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": -5000
+              },
+              "cgst": {
+                "tx": 147600,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 147600
+              },
+              "sgst": {
+                "tx": 147600,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 147600
+              },
+              "cess": {
+                "tx": 0,
+                "intr": 0,
+                "pen": 0,
+                "fee": 0,
+                "oth": 0,
+                "tot": 0
+              },
+              "debit_id": "AC-062025",
+              "trandate": "20-07-2025"
+            }
+          ],
+          "tax_paid": {
+            "pd_by_cash": [
+              {
+                "igst": {
+                  "tx": 0,
+                  "intr": 0,
+                  "pen": 0,
+                  "fee": 0,
+                  "oth": 0,
+                  "tot": 0
+                },
+                "cgst": {
+                  "tx": 85600,
+                  "intr": 0,
+                  "pen": 0,
+                  "fee": 0,
+                  "oth": 0,
+                  "tot": 85600
+                },
+                "sgst": {
+                  "tx": 85600,
+                  "intr": 0,
+                  "pen": 0,
+                  "fee": 0,
+                  "oth": 0,
+                  "tot": 85600
+                },
+                "cess": {
+                  "tx": 0,
+                  "intr": 0,
+                  "pen": 0,
+                  "fee": 0,
+                  "oth": 0,
+                  "tot": 0
+                },
+                "debit_id": "DC-DEMO-0625",
+                "trandate": "20-07-2025"
+              }
+            ],
+            "pd_by_itc": [
+              {
+                "igst_igst_amt": 0,
+                "igst_cgst_amt": 0,
+                "igst_sgst_amt": 0,
+                "cgst_cgst_amt": 62000,
+                "cgst_igst_amt": 0,
+                "sgst_sgst_amt": 62000,
+                "sgst_igst_amt": 0,
+                "cess_cess_amt": 0,
+                "debit_id": "DI-062025",
+                "trandate": "20-07-2025"
+              }
+            ],
+            "pd_by_nls": []
+          }
+        },
+        "bal": {
+          "cash_bal": {
+            "igst_tot_bal": 0,
+            "cgst_tot_bal": 0,
+            "sgst_tot_bal": 0,
+            "cess_tot_bal": 0
+          },
+          "itc_bal": {
+            "igst_bal": 0,
+            "cgst_bal": 0,
+            "sgst_bal": 0,
+            "cess_bal": 0
+          }
+        },
+        "status": 2
+      },
+      "tt_val": {
+        "tt_csh_pd": 171200,
+        "tt_itc_pd": 124000,
+        "tt_pay": 0
+      },
+      "qn": {
+        "q1": "N",
+        "q2": "Y",
+        "q3": "Y",
+        "q4": "Y",
+        "q5": "Y",
+        "q6": "Y",
+        "q7": "N"
+      },
+      "liab_breakup": [
+        {
+          "ret_period": "062025",
+          "liability": {
+            "iamt": -5000,
+            "camt": 137600,
+            "samt": 137600,
+            "csamt": 0
+          }
+        },
+        {
+          "ret_period": "052025",
+          "liability": {
+            "iamt": 0,
+            "camt": 5000,
+            "samt": 5000,
+            "csamt": 0
+          }
+        },
+        {
+          "ret_period": "042025",
+          "liability": {
+            "iamt": 0,
+            "camt": 5000,
+            "samt": 5000,
+            "csamt": 0
+          }
+        }
+      ]
+    }
+  ]
+}

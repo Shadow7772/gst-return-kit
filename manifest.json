@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "GST Return Kit",
+  "version": "0.1.0",
+  "description": "Unofficial local GST portal downloader for GSTR-3B, GSTR-1 and GSTR-2B. No account, no telemetry.",
+  "minimum_chrome_version": "110",
+  "permissions": [
+    "scripting",
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://return.gst.gov.in/*",
+    "https://gstr2b.gst.gov.in/*",
+    "https://services.gst.gov.in/*",
+    "https://files.gst.gov.in/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "GST Return Kit",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  }
+}

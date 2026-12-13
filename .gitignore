@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Generated artefacts
+dist/
+*.xlsx
+*.zip
+*.pdf
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+*.pem
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Personal drafts
+Linkedin post.md
